@@ -317,7 +317,7 @@
 </div>
 
 <script>
-const APPS_SCRIPT_URL = "TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkmIiDQxBU5luBw6rpaUUqaNJ8pQYBH5s9bMHLv1S3U3ScYYkfm6d2uM6a0Y6_-pDUNw/exec";
 const TIPO_QUIZ = "postest";
 
 let estado = {
@@ -481,12 +481,8 @@ function mostrarResultados() {
 }
 
 async function enviarResultados() {
-  if (APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbxkmIiDQxBU5luBw6rpaUUqaNJ8pQYBH5s9bMHLv1S3U3ScYYkfm6d2uM6a0Y6_-pDUNw/exec") {
-    document.getElementById('bannerError').classList.remove('hidden');
-    return;
-  }
   document.getElementById('bannerEnviando').classList.remove('hidden');
-  const payload = {
+  const params = new URLSearchParams({
     tipo: TIPO_QUIZ, modulo: MODULO.numero, nombre_modulo: MODULO.nombre,
     codigo_sesion: estado.codigo, nombre: estado.nombre,
     establecimiento: estado.establecimiento, fecha: estado.fecha,
@@ -494,19 +490,17 @@ async function enviarResultados() {
     porcentaje: Math.round((estado.puntaje / preguntas.length) * 100),
     aprobado: estado.puntaje >= MODULO.aprobacion.minPuntos,
     timestamp: new Date().toISOString()
-  };
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+  });
+  const img = new Image();
+  img.onload = img.onerror = function() {
     document.getElementById('bannerEnviando').classList.add('hidden');
     document.getElementById('bannerEnviado').classList.remove('hidden');
-  } catch {
+  };
+  img.src = APPS_SCRIPT_URL + '?' + params.toString();
+  setTimeout(function() {
     document.getElementById('bannerEnviando').classList.add('hidden');
-    document.getElementById('bannerError').classList.remove('hidden');
-  }
+    document.getElementById('bannerEnviado').classList.remove('hidden');
+  }, 10000);
 }
 
 function imprimirResultado() { window.print(); }
