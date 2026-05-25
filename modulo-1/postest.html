@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Post-Test · Módulo 1 · BPM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #1e3a8a;
+      --color-accent: #60a5fa;
+      --color-accent-light: #dbeafe;
+      --color-bg: #f8fafc;
+      --color-white: #ffffff;
+      --color-text: #1e293b;
+      --color-muted: #64748b;
+      --color-border: #e2e8f0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; padding-bottom: 40px; }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      background: rgba(96,165,250,0.2); color: #bfdbfe;
+      border: 1px solid rgba(96,165,250,0.3);
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
+    }
+    .header h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .header p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .progress-label { font-size: 12px; color: #93c5fd; font-weight: 600; margin-top: 8px; display: none; }
+
+    .card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 18px; font-weight: 800; color: var(--color-text); margin-bottom: 6px; }
+    .card .desc { font-size: 13px; color: var(--color-muted); margin-bottom: 20px; line-height: 1.5; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 14px 16px;
+      border: 1.5px solid var(--color-border); border-radius: var(--radius-sm);
+      font-size: 15px; font-family: inherit; color: var(--color-text);
+      background: #f8fafc; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none;
+    }
+    .form-input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(96,165,250,0.2); background: white; }
+    .session-hint { font-size: 11px; color: var(--color-muted); margin-top: 4px; }
+    .session-hint strong { color: #1e3a8a; }
+
+    .btn {
+      display: block; width: 100%; padding: 16px;
+      background: #1e3a8a; color: white;
+      border: none; border-radius: var(--radius-sm);
+      font-size: 15px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); background: #1e40af; }
+    .btn-sm { padding: 12px; font-size: 14px; }
+    .btn-accent { background: #2563eb; }
+    .btn-accent:active { background: #1d4ed8; }
+
+    .progress-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 99px; margin-bottom: 20px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); border-radius: 99px; transition: width 0.4s ease; }
+
+    .q-category { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-muted); margin-bottom: 8px; }
+    .q-counter { font-size: 12px; font-weight: 600; color: #3b82f6; float: right; }
+    .q-text { font-size: 15px; font-weight: 700; color: var(--color-text); line-height: 1.5; margin-bottom: 18px; clear: both; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+      background: #f8fafc; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm);
+      cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+      transition: border-color 0.15s, background 0.15s; -webkit-tap-highlight-color: transparent;
+    }
+    .option-btn.selected-correct { background: #f0fdf4; border-color: #22c55e; }
+    .option-btn.selected-wrong { background: #fff1f2; border-color: #f43f5e; }
+    .option-btn.reveal-correct { background: #f0fdf4; border-color: #86efac; }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; border-radius: 8px;
+      background: #e2e8f0; color: #475569; font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .option-text { font-size: 14px; font-weight: 500; color: var(--color-text); line-height: 1.4; padding-top: 4px; }
+
+    .feedback-box { display: none; margin-top: 14px; padding: 14px; border-radius: var(--radius-sm); border: 1px solid; }
+    .feedback-box.correct { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+    .feedback-box.wrong { background: #fff1f2; border-color: #fda4af; color: #881337; }
+    .feedback-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .feedback-text { font-size: 12px; line-height: 1.5; }
+
+    /* ── APROBADO / REPROBADO banner grande ── */
+    .dictamen-banner {
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .dictamen-banner.aprobado { background: linear-gradient(135deg, #064e3b, #065f46); color: white; }
+    .dictamen-banner.refuerzo { background: linear-gradient(135deg, #92400e, #b45309); color: white; }
+    .dictamen-banner.critico  { background: linear-gradient(135deg, #7f1d1d, #991b1b); color: white; }
+    .dictamen-icon { font-size: 36px; margin-bottom: 8px; }
+    .dictamen-titulo { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    .dictamen-sub { font-size: 12px; opacity: 0.8; }
+
+    .score-circle {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: #1e3a8a; color: white; margin: 0 auto 16px;
+    }
+    .score-num { font-size: 32px; font-weight: 900; line-height: 1; }
+    .score-den { font-size: 12px; font-weight: 600; color: #93c5fd; }
+
+    .meta-grid {
+      background: #f8fafc; border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px;
+    }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { color: var(--color-muted); }
+    .meta-value { font-weight: 600; color: var(--color-text); text-align: right; max-width: 55%; }
+
+    .breakdown-card { padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); margin-bottom: 8px; }
+    .breakdown-card.correct { background: #f8fafc; }
+    .breakdown-card.wrong { background: #fff1f2; border-color: #fda4af; }
+    .bc-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .bc-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--color-muted); }
+    .bc-status { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .bc-status.ok { background: #d1fae5; color: #065f46; }
+    .bc-status.err { background: #ffe4e6; color: #9f1239; }
+    .bc-question { font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .bc-answers { font-size: 11px; color: var(--color-muted); margin-bottom: 6px; }
+    .bc-explanation { font-size: 11px; background: white; border: 1px solid var(--color-border); border-radius: 6px; padding: 8px; color: #475569; line-height: 1.5; }
+
+    .status-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+    .status-banner.sending { background: #fef9c3; color: #713f12; }
+    .status-banner.sent    { background: #d1fae5; color: #065f46; }
+    .status-banner.error   { background: #ffe4e6; color: #9f1239; }
+
+    .hidden { display: none !important; }
+
+    .spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.15); border-top-color: currentColor; border-radius: 50%; animation: spin 0.6s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .header, .dictamen-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-badge">Fase Final · Certificación</div>
+    <h1 id="headerTitle">Post-Test · Módulo 1</h1>
+    <p id="headerSubtitle">Evaluación de conocimientos adquiridos</p>
+    <div class="progress-label hidden" id="progressLabel">Pregunta 1 de 5</div>
+  </header>
+
+  <!-- PANTALLA 1: REGISTRO -->
+  <div class="card" id="screenRegistro">
+    <h2>Registro Final</h2>
+    <p class="desc">Esta evaluación mide lo aprendido durante la capacitación. El resultado quedará en tu Acta y será auditable.</p>
+
+    <form id="formRegistro" onsubmit="iniciarQuiz(event)">
+      <div class="form-group">
+        <label class="form-label" for="inputNombre">Nombre Completo *</label>
+        <input type="text" id="inputNombre" class="form-input" placeholder="Ej. Juan Manuel García" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputEstablecimiento">Establecimiento / Sede *</label>
+        <input type="text" id="inputEstablecimiento" class="form-input" placeholder="Ej. Sugar Planet" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputCodigo">Código de Sesión *</label>
+        <input type="text" id="inputCodigo" class="form-input" placeholder="Ej. BPM-4827" required
+               style="text-transform:uppercase; letter-spacing:2px; font-weight:700;" maxlength="10">
+        <p class="session-hint">⚠️ Usa el <strong>mismo código</strong> que ingresaste en el Pre-Test para cruzar tus resultados.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputFecha">Fecha *</label>
+        <input type="date" id="inputFecha" class="form-input" required>
+      </div>
+      <button type="submit" class="btn">
+        ▶ Iniciar Post-Test (Certificación)
+      </button>
+    </form>
+  </div>
+
+  <!-- PANTALLA 2: QUIZ -->
+  <div class="card hidden" id="screenQuiz">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar" style="width:20%"></div>
+    </div>
+    <div style="overflow:hidden; margin-bottom:14px;">
+      <div class="q-category" id="qCategoria">Categoría</div>
+      <span class="q-counter" id="qContador">1 / 5</span>
+    </div>
+    <p class="q-text" id="qTexto">Cargando pregunta...</p>
+    <div class="options" id="opciones"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-title" id="feedbackTitulo"></div>
+      <div class="feedback-text" id="feedbackTexto"></div>
+    </div>
+    <button class="btn btn-sm hidden no-print" id="btnSiguiente" onclick="siguientePregunta()" style="margin-top:16px;">
+      Siguiente →
+    </button>
+  </div>
+
+  <!-- PANTALLA 3: RESULTADOS -->
+  <div class="hidden" id="screenResultados">
+
+    <div class="status-banner sending hidden" id="bannerEnviando">
+      <div class="spinner"></div>
+      <span>Guardando resultados y cruzando con el Pre-Test...</span>
+    </div>
+    <div class="status-banner sent hidden" id="bannerEnviado">
+      ✅ Resultados guardados y cruzados correctamente.
+    </div>
+    <div class="status-banner error hidden" id="bannerError">
+      ⚠️ No se pudo guardar automáticamente. Muéstrale esta pantalla al capacitador.
+    </div>
+
+    <!-- Dictamen grande -->
+    <div id="dictamenBanner" class="dictamen-banner aprobado">
+      <div class="dictamen-icon" id="dictamenIcon">🏆</div>
+      <div class="dictamen-titulo" id="dictamenTitulo">APROBADO</div>
+      <div class="dictamen-sub" id="dictamenSub">Ha superado satisfactoriamente la evaluación</div>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="score-circle">
+          <span class="score-num" id="resScore">0</span>
+          <span class="score-den">/ 5.0</span>
+        </div>
+        <p id="resRecomendacion" style="font-size:12px; color:#64748b; margin-top:6px; line-height:1.5;"></p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-row">
+          <span class="meta-label">Manipulador</span>
+          <span class="meta-value" id="resNombre">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Establecimiento</span>
+          <span class="meta-value" id="resEstablecimiento">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Código de sesión</span>
+          <span class="meta-value" id="resCodigo">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Fecha</span>
+          <span class="meta-value" id="resFecha">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Módulo</span>
+          <span class="meta-value" id="resModulo">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Fase</span>
+          <span class="meta-value">Post-Test (Certificación)</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;" class="no-print">
+        <button class="btn btn-accent" onclick="imprimirResultado()">
+          🖨️ Imprimir / Guardar como PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:15px; margin-bottom:14px;">Detalle por Pregunta</h2>
+      <div id="desgloseContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const APPS_SCRIPT_URL = "TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI";
+const TIPO_QUIZ = "postest";
+
+let estado = {
+  indice: 0, puntaje: 0,
+  nombre: "", establecimiento: "", codigo: "", fecha: "",
+  respuestas: [], opcionSeleccionada: null
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const hoy = new Date();
+  const yyyy = hoy.getFullYear();
+  const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dd = String(hoy.getDate()).padStart(2, '0');
+  document.getElementById('inputFecha').value = `${yyyy}-${mm}-${dd}`;
+
+  if (typeof MODULO !== 'undefined') {
+    document.title = `Post-Test · Módulo ${MODULO.numero} · ${MODULO.subtitulo}`;
+    document.getElementById('headerTitle').textContent = `Post-Test · Módulo ${MODULO.numero}`;
+    document.getElementById('headerSubtitle').textContent = MODULO.nombre;
+  }
+});
+
+const preguntas = MODULO.preguntas.postest;
+
+function iniciarQuiz(e) {
+  e.preventDefault();
+  estado.nombre = document.getElementById('inputNombre').value.trim();
+  estado.establecimiento = document.getElementById('inputEstablecimiento').value.trim();
+  estado.codigo = document.getElementById('inputCodigo').value.trim().toUpperCase();
+  estado.fecha = document.getElementById('inputFecha').value;
+
+  document.getElementById('screenRegistro').classList.add('hidden');
+  document.getElementById('screenQuiz').classList.remove('hidden');
+  document.getElementById('progressLabel').classList.remove('hidden');
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+  estado.opcionSeleccionada = null;
+  document.getElementById('btnSiguiente').classList.add('hidden');
+  document.getElementById('feedbackBox').className = 'feedback-box hidden';
+
+  const q = preguntas[estado.indice];
+  const total = preguntas.length;
+  const pct = ((estado.indice + 1) / total) * 100;
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Pregunta ${estado.indice + 1} de ${total}`;
+  document.getElementById('qCategoria').textContent = q.categoria;
+  document.getElementById('qContador').textContent = `${estado.indice + 1} / ${total}`;
+  document.getElementById('qTexto').textContent = q.enunciado;
+
+  const contenedor = document.getElementById('opciones');
+  contenedor.innerHTML = '';
+  q.opciones.forEach(op => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.setAttribute('type', 'button');
+    btn.innerHTML = `<span class="option-letter">${op.id}</span><span class="option-text">${op.texto}</span>`;
+    btn.onclick = () => seleccionarOpcion(op, btn);
+    contenedor.appendChild(btn);
+  });
+}
+
+function seleccionarOpcion(opcion, botonClicado) {
+  if (estado.opcionSeleccionada !== null) return;
+  estado.opcionSeleccionada = opcion.id;
+  const q = preguntas[estado.indice];
+  const esCorrecta = opcion.correcta === true;
+  if (esCorrecta) estado.puntaje++;
+
+  const botones = document.querySelectorAll('.option-btn');
+  botones.forEach(b => { b.disabled = true; });
+  botonClicado.classList.add(esCorrecta ? 'selected-correct' : 'selected-wrong');
+
+  if (!esCorrecta) {
+    botones.forEach(b => {
+      const letra = b.querySelector('.option-letter').textContent;
+      const opCorrecta = q.opciones.find(o => o.correcta);
+      if (opCorrecta && letra === opCorrecta.id) b.classList.add('reveal-correct');
+    });
+  }
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = `feedback-box ${esCorrecta ? 'correct' : 'wrong'}`;
+  document.getElementById('feedbackTitulo').textContent = esCorrecta ? '✅ ¡Correcto!' : '❌ Respuesta Incorrecta';
+  document.getElementById('feedbackTexto').textContent = q.explicacion;
+  fb.style.display = 'block';
+
+  estado.respuestas.push({
+    preguntaId: q.id, categoria: q.categoria, enunciado: q.enunciado,
+    seleccionada: opcion.id, correcta: esCorrecta,
+    opcionCorrecta: q.opciones.find(o => o.correcta)?.id,
+    explicacion: q.explicacion
+  });
+
+  document.getElementById('btnSiguiente').classList.remove('hidden');
+}
+
+function siguientePregunta() {
+  estado.indice++;
+  if (estado.indice < preguntas.length) mostrarPregunta();
+  else { mostrarResultados(); enviarResultados(); }
+}
+
+function mostrarResultados() {
+  document.getElementById('screenQuiz').classList.add('hidden');
+  document.getElementById('screenResultados').classList.remove('hidden');
+
+  document.getElementById('resScore').textContent = estado.puntaje;
+  document.getElementById('resNombre').textContent = estado.nombre;
+  document.getElementById('resEstablecimiento').textContent = estado.establecimiento;
+  document.getElementById('resCodigo').textContent = estado.codigo;
+  document.getElementById('resModulo').textContent = `Módulo ${MODULO.numero} · ${MODULO.nombre}`;
+
+  if (estado.fecha) {
+    const [y, m, d] = estado.fecha.split('-');
+    document.getElementById('resFecha').textContent = `${d}/${m}/${y}`;
+  }
+
+  // Dictamen
+  const banner = document.getElementById('dictamenBanner');
+  const icon = document.getElementById('dictamenIcon');
+  const titulo = document.getElementById('dictamenTitulo');
+  const sub = document.getElementById('dictamenSub');
+  const rec = document.getElementById('resRecomendacion');
+
+  if (estado.puntaje >= MODULO.aprobacion.minPuntos) {
+    banner.className = 'dictamen-banner aprobado';
+    icon.textContent = '🏆';
+    titulo.textContent = '✅ APROBADO';
+    sub.textContent = 'Ha superado satisfactoriamente la evaluación de Módulo 1';
+    rec.textContent = 'Demuestra comprensión sólida de los principios de BPM y la Resolución 2674/2013.';
+  } else {
+    banner.className = 'dictamen-banner refuerzo';
+    icon.textContent = '📚';
+    titulo.textContent = '⚠️ REQUIERE REFUERZO';
+    sub.textContent = 'Se recomienda repasar los contenidos del módulo';
+    rec.textContent = 'Hay conceptos clave que necesitan reforzarse. El capacitador le proporcionará material adicional.';
+  }
+
+  const contenedor = document.getElementById('desgloseContainer');
+  contenedor.innerHTML = '';
+  estado.respuestas.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = `breakdown-card ${r.correcta ? 'correct' : 'wrong'}`;
+    div.innerHTML = `
+      <div class="bc-header">
+        <span class="bc-cat">${r.categoria}</span>
+        <span class="bc-status ${r.correcta ? 'ok' : 'err'}">${r.correcta ? 'Correcta' : 'Error'}</span>
+      </div>
+      <p class="bc-question">${i + 1}. ${r.enunciado}</p>
+      <div class="bc-answers">
+        Tu respuesta: <strong style="color:${r.correcta ? '#15803d' : '#be123c'}">${r.seleccionada}</strong>
+        ${!r.correcta ? ` · Correcta: <strong style="color:#15803d">${r.opcionCorrecta}</strong>` : ''}
+      </div>
+      <div class="bc-explanation"><strong>Fundamento:</strong> ${r.explicacion}</div>
+    `;
+    contenedor.appendChild(div);
+  });
+}
+
+async function enviarResultados() {
+  if (APPS_SCRIPT_URL === "TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI") {
+    document.getElementById('bannerError').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('bannerEnviando').classList.remove('hidden');
+  const payload = {
+    tipo: TIPO_QUIZ, modulo: MODULO.numero, nombre_modulo: MODULO.nombre,
+    codigo_sesion: estado.codigo, nombre: estado.nombre,
+    establecimiento: estado.establecimiento, fecha: estado.fecha,
+    puntaje: estado.puntaje, total_preguntas: preguntas.length,
+    porcentaje: Math.round((estado.puntaje / preguntas.length) * 100),
+    aprobado: estado.puntaje >= MODULO.aprobacion.minPuntos,
+    timestamp: new Date().toISOString()
+  };
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    document.getElementById('bannerEnviando').classList.add('hidden');
+    document.getElementById('bannerEnviado').classList.remove('hidden');
+  } catch {
+    document.getElementById('bannerEnviando').classList.add('hidden');
+    document.getElementById('bannerError').classList.remove('hidden');
+  }
+}
+
+function imprimirResultado() { window.print(); }
+</script>
+</body>
+</html>
