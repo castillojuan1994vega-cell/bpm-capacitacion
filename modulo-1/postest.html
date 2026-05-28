@@ -86,6 +86,11 @@
       -webkit-tap-highlight-color: transparent;
     }
     .btn:active { transform: scale(0.98); background: #1e40af; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
     .btn-sm { padding: 12px; font-size: 14px; }
     .btn-accent { background: #2563eb; }
     .btn-accent:active { background: #1d4ed8; }
@@ -305,6 +310,9 @@
         <button class="btn btn-accent" onclick="imprimirResultado()">
           🖨️ Imprimir / Guardar como PDF
         </button>
+        <button class="btn btn-outline" onclick="realizarOtraEvaluacion()" style="margin-top:5px;">
+          🔄 Evaluar a otro manipulador
+        </button>
       </div>
     </div>
 
@@ -489,6 +497,7 @@ async function enviarResultados() {
     puntaje: estado.puntaje, total_preguntas: preguntas.length,
     porcentaje: Math.round((estado.puntaje / preguntas.length) * 100),
     aprobado: estado.puntaje >= MODULO.aprobacion.minPuntos,
+    respuestas_detalle: JSON.stringify(estado.respuestas), // Envío detallado del examen en JSON
     timestamp: new Date().toISOString()
   });
   const img = new Image();
@@ -504,6 +513,37 @@ async function enviarResultados() {
 }
 
 function imprimirResultado() { window.print(); }
+
+function realizarOtraEvaluacion() {
+  const confirmar = confirm("¿Deseas registrar una nueva evaluación para otro manipulador?\n\n(Se mantendrán el Establecimiento, Código de Sesión y Fecha para ahorrar tiempo de escritura)");
+  if (!confirmar) return;
+
+  // Limpiar y resetear estado manteniendo los datos de sesión útiles
+  estado = {
+    indice: 0, puntaje: 0,
+    nombre: "", establecimiento: estado.establecimiento, codigo: estado.codigo, fecha: estado.fecha,
+    respuestas: [], opcionSeleccionada: null, completado: false
+  };
+
+  // Pre-llenar formulario de registro
+  document.getElementById('inputNombre').value = "";
+  document.getElementById('inputEstablecimiento').value = estado.establecimiento;
+  document.getElementById('inputCodigo').value = estado.codigo;
+  document.getElementById('inputFecha').value = estado.fecha;
+
+  // Resetear la vista a la pantalla de registro
+  document.getElementById('screenResultados').classList.add('hidden');
+  document.getElementById('screenRegistro').classList.remove('hidden');
+  document.getElementById('progressLabel').classList.add('hidden');
+  
+  // Ocultar banners de estado de envío
+  document.getElementById('bannerEnviando').classList.add('hidden');
+  document.getElementById('bannerEnviado').classList.add('hidden');
+  document.getElementById('bannerError').classList.add('hidden');
+  
+  // Resetear barra de progreso a 20%
+  document.getElementById('progressBar').style.width = '20%';
+}
 </script>
 </body>
 </html>
