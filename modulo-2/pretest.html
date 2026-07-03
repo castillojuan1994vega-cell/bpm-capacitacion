@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Pre-Test · Módulo 1 · BPM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #0f172a;
+      --color-accent: #10b981;
+      --color-accent-light: #d1fae5;
+      --color-bg: #f8fafc;
+      --color-white: #ffffff;
+      --color-text: #1e293b;
+      --color-muted: #64748b;
+      --color-border: #e2e8f0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, var(--color-primary), #1e3a5f);
+      color: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(16,185,129,0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .header h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .header p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .progress-label {
+      font-size: 12px;
+      color: #6ee7b7;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 18px; font-weight: 800; color: var(--color-text); margin-bottom: 6px; }
+    .card .desc { font-size: 13px; color: var(--color-muted); margin-bottom: 20px; line-height: 1.5; }
+
+    /* ── FORM ── */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--color-text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+      background: white;
+    }
+    .session-hint {
+      font-size: 11px;
+      color: var(--color-muted);
+      margin-top: 4px;
+    }
+    .session-hint strong { color: var(--color-primary); }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); background: #1e293b; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn-sm { padding: 12px; font-size: 14px; }
+    .btn-accent { background: var(--color-accent); }
+    .btn-accent:active { background: #059669; }
+
+    /* ── PROGRESS BAR ── */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-accent), #34d399);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* ── QUESTION ── */
+    .q-category {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+    }
+    .q-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-accent);
+      float: right;
+    }
+    .q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      clear: both;
+    }
+
+    /* ── OPTIONS ── */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-btn:active { background: #f1f5f9; }
+    .option-btn.selected-correct {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .option-btn.selected-wrong {
+      background: #fff1f2;
+      border-color: #f43f5e;
+    }
+    .option-btn.reveal-correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text);
+      line-height: 1.4;
+      padding-top: 4px;
+    }
+
+    /* ── FEEDBACK ── */
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+    }
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .feedback-box.wrong {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #881337;
+    }
+    .feedback-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .feedback-text { font-size: 12px; line-height: 1.5; }
+
+    /* ── RESULTS ── */
+    .score-circle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      margin: 0 auto 16px;
+    }
+    .score-num { font-size: 32px; font-weight: 900; line-height: 1; }
+    .score-den { font-size: 12px; font-weight: 600; color: #94a3b8; }
+
+    .result-badge {
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin: 0 auto 12px;
+    }
+    .badge-emerald { background: #d1fae5; color: #065f46; }
+    .badge-amber   { background: #fef3c7; color: #92400e; }
+    .badge-rose    { background: #ffe4e6; color: #9f1239; }
+
+    .meta-grid {
+      background: #f8fafc;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { color: var(--color-muted); }
+    .meta-value { font-weight: 600; color: var(--color-text); text-align: right; max-width: 55%; }
+
+    .breakdown-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      margin-bottom: 8px;
+    }
+    .breakdown-card.correct { background: #f8fafc; }
+    .breakdown-card.wrong   { background: #fff1f2; border-color: #fda4af; }
+    .bc-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .bc-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--color-muted); }
+    .bc-status {
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    }
+    .bc-status.ok { background: #d1fae5; color: #065f46; }
+    .bc-status.err { background: #ffe4e6; color: #9f1239; }
+    .bc-question { font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .bc-answers { font-size: 11px; color: var(--color-muted); margin-bottom: 6px; }
+    .bc-explanation {
+      font-size: 11px;
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 8px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* ── STATUS BANNER ── */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .status-banner.sending { background: #fef9c3; color: #713f12; }
+    .status-banner.sent    { background: #d1fae5; color: #065f46; }
+    .status-banner.error   { background: #ffe4e6; color: #9f1239; }
+
+    /* ── HIDDEN ── */
+    .hidden { display: none !important; }
+
+    /* ── PRINT ── */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ── SPINNER ── */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.15);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header" id="mainHeader">
+    <div class="header-badge" id="headerBadge">Fase Inicial</div>
+    <h1 id="headerTitle">Pre-Test · Módulo 1</h1>
+    <p id="headerSubtitle">Evaluación de conocimientos previos</p>
+    <div class="progress-label hidden" id="progressLabel">Pregunta 1 de 5</div>
+  </header>
+
+  <!-- PANTALLA 1: REGISTRO -->
+  <div class="card" id="screenRegistro">
+    <h2>Registro de Ingreso</h2>
+    <p class="desc">Completa tus datos para iniciar el diagnóstico. Esta prueba mide tus conocimientos <strong>antes</strong> de la capacitación.</p>
+
+    <form id="formRegistro" onsubmit="iniciarQuiz(event)">
+      <div class="form-group">
+        <label class="form-label" for="inputNombre">Nombre Completo *</label>
+        <input type="text" id="inputNombre" class="form-input" placeholder="Ej. Juan Manuel García" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputEstablecimiento">Establecimiento / Sede *</label>
+        <input type="text" id="inputEstablecimiento" class="form-input" placeholder="Ej. Sugar Planet" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputCodigo">Código de Sesión *</label>
+        <input type="text" id="inputCodigo" class="form-input" placeholder="Ej. BPM-4827" required
+               style="text-transform:uppercase; letter-spacing:2px; font-weight:700;" maxlength="10">
+        <p class="session-hint">El capacitador te dará este código al inicio. <strong>¡Sin él no podrás cruzar tu pretest con el postest!</strong></p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputFecha">Fecha *</label>
+        <input type="date" id="inputFecha" class="form-input" required>
+      </div>
+      <button type="submit" class="btn" id="btnIniciar">
+        ▶ Iniciar Pre-Test
+      </button>
+    </form>
+  </div>
+
+  <!-- PANTALLA 2: QUIZ -->
+  <div class="card hidden" id="screenQuiz">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar" style="width:20%"></div>
+    </div>
+    <div style="overflow:hidden; margin-bottom:14px;">
+      <div class="q-category" id="qCategoria">Categoría</div>
+      <span class="q-counter" id="qContador">1 / 5</span>
+    </div>
+    <p class="q-text" id="qTexto">Cargando pregunta...</p>
+    <div class="options" id="opciones"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-title" id="feedbackTitulo"></div>
+      <div class="feedback-text" id="feedbackTexto"></div>
+    </div>
+    <button class="btn btn-sm hidden no-print" id="btnSiguiente" onclick="siguientePregunta()" style="margin-top:16px;">
+      Siguiente →
+    </button>
+  </div>
+
+  <!-- PANTALLA 3: RESULTADOS -->
+  <div class="hidden" id="screenResultados">
+
+    <!-- Banner de envío -->
+    <div class="status-banner sending hidden" id="bannerEnviando">
+      <div class="spinner"></div>
+      <span>Guardando tus resultados en la base de datos...</span>
+    </div>
+    <div class="status-banner sent hidden" id="bannerEnviado">
+      ✅ Resultados guardados correctamente.
+    </div>
+    <div class="status-banner error hidden" id="bannerError">
+      ⚠️ No se pudo guardar automáticamente. Muéstrale esta pantalla al capacitador.
+    </div>
+
+    <div class="card">
+      <!-- Score -->
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="score-circle">
+          <span class="score-num" id="resScore">0</span>
+          <span class="score-den">/ 5.0</span>
+        </div>
+        <div id="resBadge" class="result-badge">Calculando...</div>
+        <p id="resRecomendacion" style="font-size:12px; color:#64748b; margin-top:6px; line-height:1.5;"></p>
+      </div>
+
+      <!-- Datos de la evaluación -->
+      <div class="meta-grid">
+        <div class="meta-row">
+          <span class="meta-label">Manipulador</span>
+          <span class="meta-value" id="resNombre">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Establecimiento</span>
+          <span class="meta-value" id="resEstablecimiento">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Código de sesión</span>
+          <span class="meta-value" id="resCodigo">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Fecha</span>
+          <span class="meta-value" id="resFecha">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Módulo</span>
+          <span class="meta-value" id="resModulo">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Fase</span>
+          <span class="meta-value">Pre-Test (Diagnóstico)</span>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div style="display:flex; flex-direction:column; gap:10px;" class="no-print">
+        <button class="btn btn-accent" onclick="imprimirResultado()">
+          🖨️ Guardar / Imprimir como PDF
+        </button>
+        <button class="btn btn-outline" onclick="realizarOtraEvaluacion()" style="margin-top:5px;">
+          🔄 Evaluar a otro manipulador
+        </button>
+      </div>
+    </div>
+
+    <!-- Desglose por pregunta -->
+    <div class="card">
+      <h2 style="font-size:15px; margin-bottom:14px;">Detalle por Pregunta</h2>
+      <div id="desgloseContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkmIiDQxBU5luBw6rpaUUqaNJ8pQYBH5s9bMHLv1S3U3ScYYkfm6d2uM6a0Y6_-pDUNw/exec";
+const TIPO_QUIZ = "pretest";
+
+// ─── ESTADO ───────────────────────────────────────────────────────────
+let estado = {
+  indice: 0,
+  puntaje: 0,
+  nombre: "",
+  establecimiento: "",
+  codigo: "",
+  fecha: "",
+  respuestas: [],
+  opcionSeleccionada: null
+};
+
+// ─── INICIALIZACIÓN ───────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Fecha de hoy por defecto
+  const hoy = new Date();
+  const yyyy = hoy.getFullYear();
+  const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dd = String(hoy.getDate()).padStart(2, '0');
+  document.getElementById('inputFecha').value = `${yyyy}-${mm}-${dd}`;
+
+  // Aplicar configuración del módulo
+  if (typeof MODULO !== 'undefined') {
+    document.title = `Pre-Test · Módulo ${MODULO.numero} · ${MODULO.subtitulo}`;
+    document.getElementById('headerTitle').textContent = `Pre-Test · Módulo ${MODULO.numero}`;
+    document.getElementById('headerSubtitle').textContent = MODULO.nombre;
+    document.getElementById('headerBadge').textContent = MODULO.colores.pretest.badge;
+
+    // Aplicar colores del módulo
+    const root = document.documentElement;
+    root.style.setProperty('--color-primary', MODULO.colores.pretest.primario);
+    root.style.setProperty('--color-accent', MODULO.colores.pretest.acento);
+  }
+
+  // Recuperar sesión guardada (si el manipulador cerró el celular)
+  const sesionGuardada = localStorage.getItem(`bpm_pretest_m${MODULO.numero}`);
+  if (sesionGuardada) {
+    const datos = JSON.parse(sesionGuardada);
+    if (datos.completado) {
+      // Ya completó el pretest, mostrar resultados
+      estado = datos;
+      mostrarResultados();
+    }
+  }
+});
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────
+const preguntas = MODULO.preguntas.pretest;
+
+function iniciarQuiz(e) {
+  e.preventDefault();
+  estado.nombre = document.getElementById('inputNombre').value.trim();
+  estado.establecimiento = document.getElementById('inputEstablecimiento').value.trim();
+  estado.codigo = document.getElementById('inputCodigo').value.trim().toUpperCase();
+  estado.fecha = document.getElementById('inputFecha').value;
+
+  document.getElementById('screenRegistro').classList.add('hidden');
+  document.getElementById('screenQuiz').classList.remove('hidden');
+  document.getElementById('progressLabel').classList.remove('hidden');
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+  estado.opcionSeleccionada = null;
+  document.getElementById('btnSiguiente').classList.add('hidden');
+  document.getElementById('feedbackBox').classList.add('hidden');
+  document.getElementById('feedbackBox').className = 'feedback-box hidden';
+
+  const q = preguntas[estado.indice];
+  const total = preguntas.length;
+  const pct = ((estado.indice + 1) / total) * 100;
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Pregunta ${estado.indice + 1} de ${total}`;
+  document.getElementById('qCategoria').textContent = q.categoria;
+  document.getElementById('qContador').textContent = `${estado.indice + 1} / ${total}`;
+  document.getElementById('qTexto').textContent = q.enunciado;
+
+  const contenedor = document.getElementById('opciones');
+  contenedor.innerHTML = '';
+  q.opciones.forEach(op => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.setAttribute('type', 'button');
+    btn.innerHTML = `
+      <span class="option-letter">${op.id}</span>
+      <span class="option-text">${op.texto}</span>
+    `;
+    btn.onclick = () => seleccionarOpcion(op, btn);
+    contenedor.appendChild(btn);
+  });
+}
+
+function seleccionarOpcion(opcion, botonClicado) {
+  if (estado.opcionSeleccionada !== null) return;
+  estado.opcionSeleccionada = opcion.id;
+
+  const q = preguntas[estado.indice];
+  const esCorrecta = opcion.correcta === true;
+  if (esCorrecta) estado.puntaje++;
+
+  // Deshabilitar todos los botones
+  const botones = document.querySelectorAll('.option-btn');
+  botones.forEach(b => { b.disabled = true; });
+
+  // Colorear respuesta seleccionada
+  botonClicado.classList.add(esCorrecta ? 'selected-correct' : 'selected-wrong');
+
+  // Si erró, mostrar cuál era la correcta
+  if (!esCorrecta) {
+    botones.forEach(b => {
+      const letra = b.querySelector('.option-letter').textContent;
+      const opCorrecta = q.opciones.find(o => o.correcta);
+      if (opCorrecta && letra === opCorrecta.id) b.classList.add('reveal-correct');
+    });
+  }
+
+  // Feedback
+  const fb = document.getElementById('feedbackBox');
+  fb.className = `feedback-box ${esCorrecta ? 'correct' : 'wrong'}`;
+  document.getElementById('feedbackTitulo').textContent = esCorrecta ? '✅ ¡Correcto!' : '❌ Respuesta Incorrecta';
+  document.getElementById('feedbackTexto').textContent = q.explicacion;
+  fb.style.display = 'block';
+
+  // Guardar respuesta
+  estado.respuestas.push({
+    preguntaId: q.id,
+    categoria: q.categoria,
+    enunciado: q.enunciado,
+    seleccionada: opcion.id,
+    correcta: esCorrecta,
+    opcionCorrecta: q.opciones.find(o => o.correcta)?.id,
+    explicacion: q.explicacion
+  });
+
+  document.getElementById('btnSiguiente').classList.remove('hidden');
+}
+
+function siguientePregunta() {
+  estado.indice++;
+  if (estado.indice < preguntas.length) {
+    mostrarPregunta();
+  } else {
+    estado.completado = true;
+    // Guardar en localStorage por si acaso
+    localStorage.setItem(`bpm_pretest_m${MODULO.numero}`, JSON.stringify(estado));
+    mostrarResultados();
+    enviarResultados();
+  }
+}
+
+// ─── RESULTADOS ───────────────────────────────────────────────────────
+function mostrarResultados() {
+  document.getElementById('screenQuiz').classList.add('hidden');
+  document.getElementById('screenResultados').classList.remove('hidden');
+
+  document.getElementById('resScore').textContent = estado.puntaje;
+  document.getElementById('resNombre').textContent = estado.nombre;
+  document.getElementById('resEstablecimiento').textContent = estado.establecimiento;
+  document.getElementById('resCodigo').textContent = estado.codigo;
+  document.getElementById('resModulo').textContent = `Módulo ${MODULO.numero} · ${MODULO.nombre}`;
+
+  // Fecha formateada
+  if (estado.fecha) {
+    const [y, m, d] = estado.fecha.split('-');
+    document.getElementById('resFecha').textContent = `${d}/${m}/${y}`;
+  }
+
+  // Badge de nivel
+  const badge = document.getElementById('resBadge');
+  const rec = document.getElementById('resRecomendacion');
+  const niveles = MODULO.aprobacion.niveles;
+  let nivelActual = niveles[niveles.length - 1];
+  for (const n of niveles) {
+    if (estado.puntaje >= n.desde) { nivelActual = n; break; }
+  }
+  badge.textContent = nivelActual.label;
+  badge.className = `result-badge badge-${nivelActual.color}`;
+  rec.textContent = nivelActual.recomendacion;
+
+  // Desglose
+  const contenedor = document.getElementById('desgloseContainer');
+  contenedor.innerHTML = '';
+  estado.respuestas.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = `breakdown-card ${r.correcta ? 'correct' : 'wrong'}`;
+    div.innerHTML = `
+      <div class="bc-header">
+        <span class="bc-cat">${r.categoria}</span>
+        <span class="bc-status ${r.correcta ? 'ok' : 'err'}">${r.correcta ? 'Correcta' : 'Error'}</span>
+      </div>
+      <p class="bc-question">${i + 1}. ${r.enunciado}</p>
+      <div class="bc-answers">
+        Tu respuesta: <strong style="color:${r.correcta ? '#15803d' : '#be123c'}">${r.seleccionada}</strong>
+        ${!r.correcta ? ` · Correcta: <strong style="color:#15803d">${r.opcionCorrecta}</strong>` : ''}
+      </div>
+      <div class="bc-explanation"><strong>Fundamento:</strong> ${r.explicacion}</div>
+    `;
+    contenedor.appendChild(div);
+  });
+}
+
+// ─── ENVÍO A GOOGLE SHEETS ────────────────────────────────────────────
+// Usamos un <img> con GET: la forma más compatible con Google Apps Script
+// desde el navegador sin errores CORS ni de redirección
+function enviarResultados() {
+  document.getElementById('bannerEnviando').classList.remove('hidden');
+
+  const params = new URLSearchParams({
+    tipo: TIPO_QUIZ,
+    modulo: MODULO.numero,
+    nombre_modulo: MODULO.nombre,
+    codigo_sesion: estado.codigo,
+    nombre: estado.nombre,
+    establecimiento: estado.establecimiento,
+    fecha: estado.fecha,
+    puntaje: estado.puntaje,
+    total_preguntas: preguntas.length,
+    porcentaje: Math.round((estado.puntaje / preguntas.length) * 100),
+    respuestas_detalle: JSON.stringify(estado.respuestas), // Envío detallado del examen en JSON
+    timestamp: new Date().toISOString()
+  });
+
+  const img = new Image();
+  img.onload = img.onerror = function() {
+    document.getElementById('bannerEnviando').classList.add('hidden');
+    document.getElementById('bannerEnviado').classList.remove('hidden');
+  };
+  img.src = APPS_SCRIPT_URL + '?' + params.toString();
+
+  // Timeout de seguridad: 10 segundos
+  setTimeout(function() {
+    document.getElementById('bannerEnviando').classList.add('hidden');
+    document.getElementById('bannerEnviado').classList.remove('hidden');
+  }, 10000);
+}
+
+function imprimirResultado() {
+  window.print();
+}
+
+function realizarOtraEvaluacion() {
+  const confirmar = confirm("¿Deseas registrar una nueva evaluación para otro manipulador?\n\n(Se mantendrán el Establecimiento, Código de Sesión y Fecha para ahorrar tiempo de escritura)");
+  if (!confirmar) return;
+
+  // Borrar del almacenamiento local el estado completado de este módulo
+  localStorage.removeItem(`bpm_pretest_m${MODULO.numero}`);
+
+  // Limpiar y resetear estado manteniendo los datos de sesión útiles
+  estado = {
+    indice: 0,
+    puntaje: 0,
+    nombre: "",
+    establecimiento: estado.establecimiento,
+    codigo: estado.codigo,
+    fecha: estado.fecha,
+    respuestas: [],
+    opcionSeleccionada: null,
+    completado: false
+  };
+
+  // Pre-llenar formulario de registro
+  document.getElementById('inputNombre').value = "";
+  document.getElementById('inputEstablecimiento').value = estado.establecimiento;
+  document.getElementById('inputCodigo').value = estado.codigo;
+  document.getElementById('inputFecha').value = estado.fecha;
+
+  // Resetear la vista a la pantalla de registro
+  document.getElementById('screenResultados').classList.add('hidden');
+  document.getElementById('screenRegistro').classList.remove('hidden');
+  document.getElementById('progressLabel').classList.add('hidden');
+  
+  // Ocultar banners de estado de envío
+  document.getElementById('bannerEnviando').classList.add('hidden');
+  document.getElementById('bannerEnviado').classList.add('hidden');
+  document.getElementById('bannerError').classList.add('hidden');
+  
+  // Resetear barra de progreso a 20%
+  document.getElementById('progressBar').style.width = '20%';
+}
+</script>
+</body>
+</html>
